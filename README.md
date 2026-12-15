@@ -8,7 +8,7 @@
 
 > A conversational movie-discovery web app powered by a **Google Gemini agent** that calls **The Movie Database (TMDB)** API through custom Python tools — containerized and deployed on **Google Cloud Run** with every API key held in **Secret Manager**.
 
-**Live demo:** https://final-ptwskeix4q-uw.a.run.app · **Screencast:** https://media.pdx.edu/media/t/1_rpqclmkm
+
 
 Built as the final project for `<Internet, Cloud & Security — CS430P>` at Portland State University.
 
