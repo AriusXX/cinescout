@@ -10,7 +10,7 @@
 
 **Live demo:** https://final-ptwskeix4q-uw.a.run.app · **Screencast:** https://media.pdx.edu/media/t/1_rpqclmkm
 
-Built as the final project for `<Internet, Cloud & Security — CS course>` at Portland State University.
+Built as the final project for `<Internet, Cloud & Security — CS430P>` at Portland State University.
 
 ---
 
