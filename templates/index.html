@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineScout | AI Movie Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🎬</span>
+          <span class="logo-text">CineScout</span>
+        </div>
+        <p class="tagline">Your personal movie guide powered by Gemini & TMDB</p>
+      </div>
+    </header>
+
+    <main class="chat-wrapper">
+      <div id="chat-messages" class="chat-messages">
+        <div class="message assistant-message welcome-card">
+          <div class="message-content">
+            <h3>Welcome to CineScout! 🍿</h3>
+            <p>I can help you search movies, check streaming availability in the US, explore trending titles, or find hidden gems by genre, year, and runtime.</p>
+            <div class="suggestion-pills">
+              <button class="pill" data-query="What movies are trending this week?">🔥 Trending this week</button>
+              <button class="pill" data-query="Tell me about Inception, who directed it, and how long it is.">🎥 Inception details & director</button>
+              <button class="pill" data-query="Where can I stream Interstellar in the US?">📺 Where to stream Interstellar</button>
+              <button class="pill" data-query="Recommend a great 90s sci-fi movie rated over 8.0 that is under 2 hours.">🚀 90s Sci-Fi under 2h</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <form id="chat-form" class="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Ask about movies, streaming providers, or recommendations..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="send-btn" class="send-btn">
+            <span>Send</span>
+            <span class="send-icon">➤</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
