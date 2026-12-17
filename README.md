@@ -10,10 +10,10 @@ Built as the final project for `Internet, Cloud & Security — CS430P` at Portla
 
 ## Features
 
-- **Ask for movies in plain English — search by title, filter by genre / year / runtime / rating, get recommendations, see what's trending, and find where to stream a movie in the US
-- **The agent chains multiple tool calls when a question needs it, e.g. "What's the #1 trending movie right now and where can I stream it in the US?"
-- **Shows an execution trace in the UI, so you can see exactly which tools the agent called to reach its answer
-- **Six custom TMDB tools sit behind the agent, each returning a small, trimmed response
+- Ask for movies in plain English — search by title, filter by genre / year / runtime / rating, get recommendations, see what's trending, and find where to stream a movie in the US
+- The agent chains multiple tool calls when a question needs it, e.g. "What's the #1 trending movie right now and where can I stream it in the US?"
+- Shows an execution trace in the UI, so you can see exactly which tools the agent called to reach its answer
+- Six custom TMDB tools sit behind the agent, each returning a small, trimmed response
 
 ![CineScout UI](images/demo.png)
 
@@ -45,13 +45,13 @@ flowchart LR
 
 ## Built with
 
-- **Python 3.12
-- **Flask + Gunicorn
-- **google-genai (Google Gemini)
-- **TMDB API v3
-- **Docker
-- **Google Cloud Run, Cloud Build, Artifact Registry, and Secret Manager
-- **pytest
+- Python 3.12
+- Flask + Gunicorn
+- google-genai (Google Gemini)
+- TMDB API v3
+- Docker
+- Google Cloud Run, Cloud Build, Artifact Registry, and Secret Manager
+- pytest
 
 ## Run it locally
 
@@ -93,11 +93,11 @@ gcloud run services describe final --region us-west1 \
 ## What I Learned
 Building CineScout helped me get comfortable with:
 
-- **Writing an agent's tool-calling loop by hand instead of relying on automatic function calling
-- **Deploying a containerized app to Google Cloud Run
-- **Storing API keys in Secret Manager so they never end up in the code, the image, or git history
-- **Writing tests with the external APIs mocked
-- **Keeping the server stateless so Cloud Run can scale it across multiple instances
+- Writing an agent's tool-calling loop by hand instead of relying on automatic function calling
+- Deploying a containerized app to Google Cloud Run
+- Storing API keys in Secret Manager so they never end up in the code, the image, or git history
+- Writing tests with the external APIs mocked
+- Keeping the server stateless so Cloud Run can scale it across multiple instances
 
 
 ## Project structure
