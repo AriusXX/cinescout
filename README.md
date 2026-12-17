@@ -10,24 +10,24 @@
 
 
 
-Built as the final project for `<Internet, Cloud & Security — CS430P>` at Portland State University.
+Built as the final project for `Internet, Cloud & Security — CS430P` at Portland State University.
 
 ---
 
 ## What it does
 
-Ask CineScout a question in plain English — *"Find a critically acclaimed 90s sci-fi film under two hours"* or *"Where can I stream Interstellar in the US?"* — and the Gemini agent decides which TMDB tools to call, chains them when needed, and answers with real, up-to-date data. Every tool call the agent makes is surfaced to the UI as an **execution trace**, so you can see exactly how it reached its answer.
+Ask CineScout a question in plain English — like *"What's the #1 trending movie right now and where can I stream it in the US?"* — and the Gemini agent picks the right TMDB tools, chains them when needed, and answers with live data. Every call is shown in the UI as an **execution trace**, so you can see how it got there.
 
 
 ![CineScout UI](images/demo.png)
 
 ## Skills demonstrated
 
-- **AI agent engineering** — a hand-written tool-calling loop (automatic function calling disabled) over the `google-genai` SDK, with six TMDB tools, a `MAX_STEPS` cap to prevent runaway execution, and a transparent per-call trace returned to the client.
-- **Cloud deployment** — Dockerized Python service deployed to Google Cloud Run, with images built remotely via Cloud Build and stored in Artifact Registry.
-- **Security / secret management** — API keys never appear in source, the image, git history, or logs. They live in Google Cloud Secret Manager and are injected at runtime as environment variables. `.env` is git-ignored; a pre-deploy check refuses to ship if a key is found in a tracked file.
-- **Testing** — `pytest` suite covering each tool (mocked HTTP), the agent loop (mocked Gemini client), and the HTTP routes, including error paths.
-- **Clean architecture** — clear separation between the web layer (`app.py`), the agent loop (`agent.py`), and the tool definitions (`tools.py`), driven by a written spec (`SPEC.md`).
+- **AI agent engineering** — hand-written tool-calling loop over the Gemini SDK, six TMDB tools, a step cap, and a per-call trace shown in the UI.
+- **Cloud deployment** — Dockerized Python service on Google Cloud Run (Cloud Build + Artifact Registry).
+- **Security** — API keys live in Secret Manager, injected at runtime; never in source, the image, or git.
+- **Testing** — `pytest` across tools, agent loop, and routes, including error paths.
+- **Clean architecture** — web layer, agent loop, and tools cleanly separated, driven by a written `SPEC.md`.
 
 ## Architecture
 
@@ -47,7 +47,7 @@ flowchart LR
     S[Secret Manager] -. injected at runtime .-> F
 ```
 
-The server is **stateless** — conversation history is kept on the client and sent with each request — which keeps the Cloud Run container horizontally scalable.
+The server doesn't store conversation history — the browser sends the full chat with each message. That lets Cloud Run run several copies of the app and scale up under load, since any copy can handle any request.
 
 ## Tech stack
 
@@ -94,12 +94,6 @@ gcloud run services describe final --region us-west1 \
   --format='yaml(spec.template.spec.containers[0].env)'
 # each key shows as a secretKeyRef, not a value
 ```
-
-## Security notes
-
-- **No secrets in the repo.** `.env` is git-ignored and keys are served from Secret Manager; the only token in the codebase is a dummy value used by the tests.
-- **Fail-closed on missing config.** `/api/chat` returns a clear HTTP 500 naming the missing variable, without leaking its value.
-- **Defensive external calls.** Every TMDB request uses a 10-second timeout, results are trimmed to five items, and failures return a clean error instead of raising.
 
 ## Project structure
 
