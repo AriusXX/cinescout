@@ -1,12 +1,6 @@
-# CineScout 🎬
+# CineScout 
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)
-![Google Cloud Run](https://img.shields.io/badge/Google%20Cloud-Run-4285F4?logo=googlecloud&logoColor=white)
-![Gemini](https://img.shields.io/badge/AI-Gemini%20agent-8E75B2?logo=googlegemini&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
-
-> A conversational movie-discovery web app powered by a **Google Gemini agent** that calls **The Movie Database (TMDB)** API through custom Python tools — containerized and deployed on **Google Cloud Run** with every API key held in **Secret Manager**.
+A conversational movie-discovery web app powered by a **Google Gemini agent** that calls **The Movie Database (TMDB)** API through custom Python tools — containerized and deployed on **Google Cloud Run** with every API key held in **Secret Manager**.
 
 
 
@@ -14,10 +8,12 @@ Built as the final project for `Internet, Cloud & Security — CS430P` at Portla
 
 ---
 
-## What it does
+## Features
 
-Ask CineScout a question in plain English — like *"What's the #1 trending movie right now and where can I stream it in the US?"* — and the Gemini agent picks the right TMDB tools, chains them when needed, and answers with live data. Every call is shown in the UI as an **execution trace**, so you can see how it got there.
-
+- **Ask for movies in plain English — search by title, filter by genre / year / runtime / rating, get recommendations, see what's trending, and find where to stream a movie in the US
+- **The agent chains multiple tool calls when a question needs it, e.g. "What's the #1 trending movie right now and where can I stream it in the US?"
+- **Shows an execution trace in the UI, so you can see exactly which tools the agent called to reach its answer
+- **Six custom TMDB tools sit behind the agent, each returning a small, trimmed response
 
 ![CineScout UI](images/demo.png)
 
@@ -47,11 +43,15 @@ flowchart LR
     S[Secret Manager] -. injected at runtime .-> F
 ```
 
-The server doesn't store conversation history — the browser sends the full chat with each message. That lets Cloud Run run several copies of the app and scale up under load, since any copy can handle any request.
+## Built with
 
-## Tech stack
-
-Python 3.12 · Flask · Gunicorn · `google-genai` (Gemini) · TMDB API v3 · Docker · Google Cloud Run / Cloud Build / Artifact Registry / Secret Manager · pytest
+- **Python 3.12
+- **Flask + Gunicorn
+- **google-genai (Google Gemini)
+- **TMDB API v3
+- **Docker
+- **Google Cloud Run, Cloud Build, Artifact Registry, and Secret Manager
+- **pytest
 
 ## Run it locally
 
@@ -73,11 +73,6 @@ export $(grep -v '^#' .env | xargs)   # load them into the shell
 python app.py                    # serves on http://localhost:8080
 ```
 
-Run the test suite:
-
-```bash
-python -m pytest -q
-```
 
 ## Deploy to Cloud Run (secret-managed)
 
@@ -94,6 +89,16 @@ gcloud run services describe final --region us-west1 \
   --format='yaml(spec.template.spec.containers[0].env)'
 # each key shows as a secretKeyRef, not a value
 ```
+
+## What I Learned
+Building CineScout helped me get comfortable with:
+
+- **Writing an agent's tool-calling loop by hand instead of relying on automatic function calling
+- **Deploying a containerized app to Google Cloud Run
+- **Storing API keys in Secret Manager so they never end up in the code, the image, or git history
+- **Writing tests with the external APIs mocked
+- **Keeping the server stateless so Cloud Run can scale it across multiple instances
+
 
 ## Project structure
 
